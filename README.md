@@ -2,15 +2,15 @@
 
 This four-cell read circuit demonstrates an equation-based Verilog-A compact model of a multiferroic tunnel junction (MFTJ). The model calculates the spin-dependent tunneling current at the instantaneous junction voltage. The example uses an Fe₃GeTe₂ / CuInP₂S₆ / Fe₅GeTe₂ junction at 120 K.
 
-![Simulated bitline discharge for four MFTJ states. A zoomed inset shows the parallel and antiparallel ON states crossing 100 mV about 1.71 ns apart.](figures/mftj_bitline_discharge_5ms.png)
+![Bitline voltage over 5 ms for the four MFTJ states. The ON-state inset zooms in on the 100 mV crossings.](figures/mftj_bitline_discharge_5ms.png)
 
-The main traces and the inset come from a single 5 ms Spectre transient. [Download the vector figure](figures/mftj_bitline_discharge_5ms.svg).
+The main traces and the inset come from a single 5 ms Spectre transient. The solid blue trace denotes the parallel state (P), and the dashed red trace denotes the antiparallel state (AP). [Download the bitline discharge plot as SVG](figures/mftj_bitline_discharge_5ms.svg).
 
 ## Circuit
 
 ![One of four MFTJ read cells. A precharge switch connects a 200 mV supply to the bitline, which connects to a 1 pF capacitor and the MFTJ in parallel.](figures/rc_discharge_schematic.png)
 
-Each cell has a 1 pF bitline capacitor, a 100 Ω precharge switch connected to a 200 mV supply, and a junction with an assumed area of 1.99 µm². The junction model includes its geometric capacitance. Spectre first solves the DC operating point with the switches closed. At 1 ns the switches open, and each bitline discharges through its junction.
+Each cell has a 1 pF bitline capacitor, a 100 Ω precharge switch connected to a 200 mV supply, and a junction with an assumed area of 1.99 µm². The junction model includes its geometric capacitance. Spectre first solves the DC operating point with the switches closed. At 1 ns the switches open, and each bitline discharges through its junction. [Download the RC discharge schematic as SVG](figures/rc_discharge_schematic.svg).
 
 The four instances hold their polarization and magnetic alignment fixed during readout. The parameter `initial_sign` selects ON (+1) or OFF (−1). The parameter `alignment` selects parallel (+1) or antiparallel (−1). The read delay is the elapsed time from switch release to the first falling 100 mV bitline crossing.
 
